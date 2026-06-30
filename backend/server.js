@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -794,6 +795,15 @@ app.post("/api/batch-signals", async (req, res) => {
     res.json({ status: "success", data: results });
   } catch (err) {
     res.status(500).json({ status: "error", message: err.message });
+  }
+});
+
+// ─── SERVE FRONTEND IN PRODUCTION ───────────────────────────────────────────
+const frontendDist = path.join(__dirname, "../frontend/dist");
+app.use(express.static(frontendDist));
+app.get("*", (req, res) => {
+  if (!req.path.startsWith("/api")) {
+    res.sendFile(path.join(frontendDist, "index.html"));
   }
 });
 

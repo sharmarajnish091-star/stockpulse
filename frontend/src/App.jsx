@@ -11,7 +11,7 @@ import {
   CheckCircle, XCircle, Filter, ArrowUp, ArrowDown, Plus, Trash2, Bell,
 } from "lucide-react";
 
-const API_BASE = "";
+const API_BASE = import.meta.env.VITE_API_URL || "";
 const pct = (n) => (n !== undefined && n !== null ? `${n > 0 ? "+" : ""}${Number(n).toFixed(2)}%` : "—");
 
 // ─── WATCHLIST (localStorage) ───────────────────────────────────────────────
