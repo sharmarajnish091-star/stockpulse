@@ -1,0 +1,20 @@
+{
+  "name": "stockpulse",
+  "version": "1.0.0",
+  "description": "Indian Stock Research Platform — Live NSE data, quarterly results, shareholding patterns, corporate actions",
+  "private": true,
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "backend": "cd backend && node server.js",
+    "frontend": "cd frontend && npx vite",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "build": "cd frontend && npx vite build",
+    "start": "npm run backend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": ["stock", "nse", "india", "finance", "research", "screener"],
+  "author": "Abhay",
+  "license": "MIT"
+}
